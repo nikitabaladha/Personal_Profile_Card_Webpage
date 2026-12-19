@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120" id="theme-color-meta">
+  <meta name="description" content="Nikita Baladha — Full Stack Developer building scalable web applications with modern technologies and cloud infrastructure.">
+  <title>Nikita Baladha — Full Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='23' font-weight='700' fill='white'%3ENB%3C/text%3E%3C/svg%3E">
+  <script>
+    (() => {
+      let theme = "dark";
+      try {
+        theme = localStorage.getItem("profile-theme") ||
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (_) {
+        theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f1f5f9" : "#0b1120";
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: #0b1120;
+      --grid-line: rgb(133 164 202 / 5%);
+      --card-bg: #101a2c;
+      --card-border: rgb(74 222 255 / 38%);
+      --card-glow: rgb(34 211 238 / 12%);
+      --text-primary: #eef5ff;
+      --text-secondary: #a7b5c9;
+      --text-muted: #8392a8;
+      --cyan: #54d9f2;
+      --cyan-soft: rgb(84 217 242 / 10%);
+      --green: #6ee7a8;
+      --green-bg: rgb(34 197 94 / 10%);
+      --green-border: rgb(74 222 128 / 25%);
+      --amber: #ffb454;
+      --amber-soft: rgb(255 180 84 / 8%);
+      --amber-border: rgb(255 180 84 / 48%);
+      --button-text: #201407;
+      --surface-hover: rgb(255 255 255 / 5%);
+      --divider: rgb(148 163 184 / 15%);
+      --focus-ring: #f8fafc;
+      --avatar-bg: #14253a;
+      --avatar-inner: rgb(84 217 242 / 8%);
+      --ambient-glow: rgb(20 54 82 / 24%);
+      --card-outline-glow: rgb(84 217 242 / 4%);
+      --button-glow: rgb(255 180 84 / 15%);
+      --amber-hover-bg: rgb(255 180 84 / 14%);
+      --tooltip-bg: #1b2940;
+      --tooltip-border: #38516e;
+      --tooltip-shadow: rgb(0 0 0 / 38%);
+      --toast-bg: #1b2940;
+      --toast-border: #38516e;
+      --toast-shadow: rgb(0 0 0 / 38%);
+      --reflection-color: rgb(84 217 242 / 17%);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page-bg: #f1f5f9;
+      --grid-line: rgb(71 85 105 / 7%);
+      --card-bg: #ffffff;
+      --card-border: #a5d9e8;
+      --card-glow: rgb(14 116 144 / 12%);
+      --text-primary: #172033;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --cyan: #0f766e;
+      --cyan-soft: #e0f2fe;
+      --green: #166534;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --amber: #9a3412;
+      --amber-soft: #fff7ed;
+      --amber-border: #c2410c;
+      --button-text: #ffffff;
+      --surface-hover: #f8fafc;
+      --divider: #dbe3ec;
+      --focus-ring: #0f172a;
+      --avatar-bg: #eaf4f8;
+      --avatar-inner: #dff3f8;
+      --ambient-glow: rgb(14 116 144 / 8%);
+      --card-outline-glow: rgb(14 116 144 / 5%);
+      --button-glow: rgb(194 65 12 / 14%);
+      --amber-hover-bg: #ffedd5;
+      --tooltip-bg: #ffffff;
+      --tooltip-border: #94a3b8;
+      --tooltip-shadow: rgb(15 23 42 / 16%);
+      --toast-bg: #ffffff;
+      --toast-border: #94a3b8;
+      --toast-shadow: rgb(15 23 42 / 16%);
+      --reflection-color: rgb(14 116 144 / 12%);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .card, .status, .avatar, .avatar-initials, h1, .role, .tagline,
+      .skill, .button, .footer, .footer a, .theme-toggle, .tech-chip, .tech-more {
+        transition: color .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+      }
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      color: var(--text-primary);
+      background-color: var(--page-bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 42%, var(--ambient-glow), transparent 60%);
+      background-size: 36px 36px, 36px 36px, auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 458px);
+      padding: 34px 32px 25px;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      background: var(--card-bg);
+      box-shadow: 0 0 0 1px var(--card-outline-glow), 0 20px 70px var(--card-glow);
+      isolation: isolate;
+    }
+
+    .card > .profile-header, .card > section, .card > .save-contact, .card > .footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      z-index: 2;
+      top: 15px;
+      right: 15px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--divider);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      background: var(--surface-hover);
+      cursor: pointer;
+    }
+    .theme-toggle:hover { color: var(--cyan); border-color: var(--card-border); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .moon-icon { display: none; }
+    html[data-theme="light"] .theme-toggle .sun-icon { display: none; }
+    html[data-theme="light"] .theme-toggle .moon-icon { display: block; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 30px;
+      padding: 5px 11px;
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      color: var(--green);
+      background: var(--green-bg);
+      font-size: clamp(11px, 1.5vw, 12px);
+      font-weight: 600;
+      letter-spacing: .015em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      margin: 25px auto 19px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--card-border);
+      border-radius: 23px;
+      background: linear-gradient(145deg, var(--avatar-bg), var(--avatar-inner));
+      box-shadow: inset 0 0 28px var(--avatar-inner), 0 8px 28px var(--card-glow);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .avatar-mark {
+      color: var(--cyan);
+      font-size: clamp(27px, 7vw, 30px);
+      font-weight: 700;
+      letter-spacing: -.1em;
+      padding-right: .1em;
+    }
+
+    .avatar-initials {
+      margin-top: 3px;
+      color: var(--text-primary);
+      font-size: clamp(18px, 5vw, 21px);
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 6vw, 31px);
+      line-height: 1.2;
+      letter-spacing: -.045em;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--cyan);
+      font-size: clamp(14px, 2vw, 16px);
+      font-weight: 650;
+      letter-spacing: .015em;
+    }
+    .role-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      animation: cursor-blink 1s steps(2, start) infinite;
+    }
+    @keyframes cursor-blink { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      .role-cursor { display: none; }
+    }
+
+    .tagline {
+      max-width: 340px;
+      margin: 15px auto 0;
+      color: var(--text-secondary);
+      font-size: clamp(13px, 1.8vw, 15px);
+      line-height: 1.7;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 22px 0 25px;
+    }
+
+    .skill {
+      padding: 7px 12px;
+      border: 1px solid var(--amber-border);
+      border-radius: 999px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 600;
+      letter-spacing: .015em;
+    }
+
+    .tech-stack {
+      margin: 0 0 24px;
+      padding: 17px 0 0;
+      border-top: 1px solid var(--divider);
+    }
+    .tech-stack h2 {
+      margin: 0 0 15px;
+      color: var(--text-primary);
+      font-size: clamp(15px, 2vw, 17px);
+      letter-spacing: -.01em;
+    }
+    .tech-group + .tech-group { margin-top: 13px; }
+    .tech-group h3 {
+      margin: 0 0 8px;
+      color: var(--text-muted);
+      font-size: clamp(10px, 1.4vw, 11px);
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .tech-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .tech-chip, .tech-more {
+      position: relative;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      background: var(--cyan-soft);
+      font: inherit;
+      font-size: clamp(11px, 1.5vw, 12px);
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .tech-chip:hover, .tech-chip[aria-expanded="true"] {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+    .tech-chip:focus-visible, .tech-more:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .tech-tooltip {
+      position: fixed;
+      z-index: 10;
+      width: min(250px, calc(100vw - 32px));
+      padding: 10px 12px;
+      border: 1px solid var(--tooltip-border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      background: var(--tooltip-bg);
+      box-shadow: 0 8px 28px var(--tooltip-shadow);
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 450;
+      line-height: 1.5;
+      text-align: left;
+      white-space: normal;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .card {
+        transform-style: preserve-3d;
+        transform: perspective(1100px)
+          translate3d(var(--tilt-shift-x, 0px), var(--tilt-shift-y, 0px), 0)
+          rotateX(var(--tilt-rotate-x, 0deg)) rotateY(var(--tilt-rotate-y, 0deg));
+        will-change: transform;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(ellipse 40% 32% at var(--reflection-x, 50%) var(--reflection-y, 50%), var(--reflection-color), transparent 100%);
+        opacity: .85;
+        pointer-events: none;
+      }
+      .card.is-tilt-resetting { transition: transform .48s cubic-bezier(.2, .75, .25, 1); }
+      .card.is-tilt-resetting::before { opacity: 0; transition: opacity .35s ease; }
+    }
+    .tech-more {
+      border-style: dashed;
+      color: var(--cyan);
+      background: transparent;
+      min-height: 44px;
+    }
+    .tech-more[hidden], .tech-chip[hidden] { display: none; }
+
+    .actions, .contacts { display: grid; gap: 10px; }
+    .actions { grid-template-columns: 1fr 1fr; }
+    .contacts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+    .contact-email { display: flex; min-width: 0; gap: 6px; }
+    .contact-email .button-contact { flex: 1; min-width: 0; }
+    .contact-email .copy-email { width: 44px; flex: 0 0 44px; padding: 0; }
+    .copy-email {
+      width: 40px;
+      min-height: 44px;
+      flex: 0 0 auto;
+      padding: 0;
+      border-color: var(--divider);
+      color: var(--text-secondary);
+      background: var(--surface-hover);
+      cursor: pointer;
+    }
+    .copy-email:hover { border-color: var(--card-border); color: var(--cyan); }
+    .copy-email svg { width: 16px; height: 16px; }
+    .save-contact { width: 100%; margin-top: 10px; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      bottom: 20px;
+      left: 50%;
+      max-width: calc(100vw - 32px);
+      padding: 11px 16px;
+      transform: translate(-50%, 10px);
+      border: 1px solid var(--toast-border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      background: var(--toast-bg);
+      box-shadow: 0 8px 28px var(--toast-shadow);
+      font-size: clamp(12px, 1.6vw, 14px);
+      font-weight: 600;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+    }
+    .toast.is-visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+
+    .button {
+      min-height: 45px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: var(--text-primary);
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .16s ease, color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button:focus-visible, .footer a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+    .button-primary {
+      color: var(--button-text);
+      background: var(--amber);
+      box-shadow: 0 5px 18px var(--button-glow);
+    }
+    .button-primary:hover { filter: brightness(1.08); }
+    .button-outline { border-color: var(--amber-border); color: var(--amber); background: var(--amber-soft); }
+    .button-outline:hover { background: var(--amber-hover-bg); }
+    .button-contact {
+      min-height: 44px;
+      border-color: var(--divider);
+      color: var(--text-secondary);
+      background: var(--surface-hover);
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 600;
+    }
+    .button-contact:hover { border-color: var(--card-border); color: var(--text-primary); }
+    .button svg, .footer svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .footer a { min-height: 44px; }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 550;
+      text-decoration: none;
+      transition: color .16s ease;
+    }
+    .footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 390px) {
+      .card { padding: 28px 20px 21px; border-radius: 20px; }
+      .footer { gap: 14px; }
+      .footer a { gap: 4px; font-size: clamp(10px, 3vw, 11px); }
+      .actions { gap: 8px; }
+      .button { padding-inline: 9px; }
+      .contacts { gap: 6px; }
+      .contact-email { gap: 4px; }
+      .contact-email .button-contact { gap: 4px; padding: 8px 4px; font-size: 10px; }
+      .contact-email .copy-email { width: 44px; flex: 0 0 44px; padding: 0; }
+      .contact-email .button-contact svg { width: 14px; height: 14px; }
+      .copy-email { width: 44px; }
+      .contacts { grid-template-columns: 1.2fr 1fr .8fr; }
+      .button-contact { gap: 4px; padding: 8px 5px; font-size: clamp(10px, 2.7vw, 12px); }
+      .button-contact svg { width: 14px; height: 14px; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 20px 12px; }
+      .card { width: 100%; padding: 76px 20px 24px; }
+      .actions { grid-template-columns: minmax(0, 1fr); }
+      .actions .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: card-enter .55s cubic-bezier(.2, .75, .25, 1) both; }
+      @keyframes card-enter {
+        from { opacity: 0; translate: 0 12px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <button class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+    </button>
+    <header class="profile-header">
+    <div class="status"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</div>
+
+    <div class="avatar" role="img" aria-label="Code style monogram: slash, angle bracket, NB">
+      <span class="avatar-mark">&lt;/&gt;</span>
+      <span class="avatar-initials">NB</span>
+    </div>
+
+    <h1 id="name">Nikita Baladha</h1>
+    <p class="role" aria-label="Full Stack Developer"><span id="role-text">Full Stack Developer</span><span class="role-cursor" aria-hidden="true">|</span></p>
+    <p class="tagline">Building scalable web applications with modern technologies and cloud infrastructure.</p>
+    </header>
+
+    <section class="skills" aria-label="Highlighted skills">
+      <span class="skill">Full Stack</span>
+      <span class="skill">Backend</span>
+      <span class="skill">DevOps</span>
+    </section>
+
+    <section class="tech-stack" aria-labelledby="tech-stack-title">
+      <h2 id="tech-stack-title">Tech Stack</h2>
+      <div id="tech-stack-groups"></div>
+      <button class="tech-more" id="tech-more" type="button" hidden></button>
+    </section>
+
+    <section class="actions" aria-label="Resume actions">
+      <a class="button button-primary" href="resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 16v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>
+        Download Resume
+      </a>
+      <a class="button button-outline" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+        View Resume
+      </a>
+    </section>
+
+    <section class="contacts" aria-label="Contact Nikita">
+      <div class="contact-email">
+        <a class="button button-contact" href="mailto:nikitabaladha17@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email
+        </a>
+        <button class="button button-contact copy-email" type="button" aria-label="Copy email address" title="Copy email address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <a class="button button-contact" href="https://wa.me/919725560023" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.3c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.3.6 1.1 1.5 1.9 1.9.3.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.4-.5.4-1.1.6-1.9.4-1-.2-2.2-.8-3.3-1.8-1.2-1.1-2-2.4-2.2-3.4-.2-.9.1-1.7.5-2.2Z"/></svg>
+        WhatsApp
+      </a>
+      <a class="button button-contact" href="tel:+919725560023">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+        Call
+      </a>
+    </section>
+
+    <button class="button button-outline save-contact" id="save-contact" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+      Save Contact
+    </button>
+
+    <footer class="footer" aria-label="Social profiles">
+      <a href="https://github.com/nikitabaladha" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.6 1.2 3.3.9.1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.6 0-1.2.4-2.1 1.2-2.9-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3 1.1a10.3 10.3 0 0 1 5.4 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.8.8 1.2 1.7 1.2 2.9 0 4.3-2.6 5.3-5.3 5.6.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/nikita-baladha" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.2 0h3.6v1.6h.1A4 4 0 0 1 16.8 8c3.9 0 4.6 2.5 4.6 5.8V21h-3.8v-6.4c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9.5V9Z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://leetcode.com/u/nikitabaladha" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 3.5-8 8a3.5 3.5 0 0 0 0 5l1.5 1.5a3.5 3.5 0 0 0 5 0l6-6"/><path d="m10 5 3-3M4.5 13.5 2 16l4 4 2.5-2.5M12 12h9"/></svg>
+        LeetCode
+      </a>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2500);
+    }
+
+    const emailAddress = "nikitabaladha17@gmail.com";
+    document.querySelector(".copy-email").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = emailAddress;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.append(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+          if (!copied) throw new Error("Copy command failed");
+        }
+        showToast("Email copied!");
+      } catch (_) {
+        showToast("Could not copy email.");
+      }
+    });
+
+    function escapeVCard(value) {
+      return value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+    }
+    document.querySelector("#save-contact").addEventListener("click", () => {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Baladha;Nikita;;;",
+        `FN:${escapeVCard("Nikita Baladha")}`,
+        `TITLE:${escapeVCard("Full Stack Developer")}`,
+        `EMAIL;TYPE=INTERNET:${emailAddress}`,
+        "TEL;TYPE=CELL:+91 9725560023",
+        "URL:https://www.linkedin.com/in/nikita-baladha",
+        "URL:https://github.com/nikitabaladha",
+        "URL:https://leetcode.com/u/nikitabaladha",
+        "END:VCARD"
+      ];
+      const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/vcard;charset=utf-8" });
+      const objectUrl = URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = objectUrl;
+      downloadLink.download = "Nikita-Baladha.vcf";
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      showToast("Contact saved!");
+    });
+
+    const roleText = document.querySelector("#role-text");
+    const rolePhrases = ["Full Stack Developer", "Backend Engineer", "DevOps Enthusiast"];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let roleTimer;
+    function startRoleTyping() {
+      window.clearTimeout(roleTimer);
+      roleText.textContent = rolePhrases[0];
+      if (reducedMotion.matches) return;
+      let phraseIndex = 0;
+      let deleting = false;
+      function step() {
+        if (reducedMotion.matches) {
+          roleText.textContent = rolePhrases[0];
+          return;
+        }
+        const phrase = rolePhrases[phraseIndex];
+        const currentText = roleText.textContent;
+        if (!deleting && currentText.length === phrase.length) {
+          deleting = true;
+          phraseIndex = (phraseIndex + 1) % rolePhrases.length;
+          roleTimer = window.setTimeout(step, 1250);
+          return;
+        }
+        if (deleting && currentText.length === 0) {
+          deleting = false;
+          roleTimer = window.setTimeout(step, 220);
+          return;
+        }
+        roleText.textContent = deleting ? currentText.slice(0, -1) : phrase.slice(0, currentText.length + 1);
+        roleTimer = window.setTimeout(step, deleting ? 35 : 75);
+      }
+      roleTimer = window.setTimeout(step, 1500);
+    }
+    reducedMotion.addEventListener("change", startRoleTyping);
+    startRoleTyping();
+
+    const techSkills = [
+      { name: "React.js", category: "Frontend", description: "Reusable components, hooks and forms for enterprise UIs" },
+      { name: "JavaScript", category: "Frontend", description: "Async logic, API integration and data handling, front to back" },
+      { name: "TypeScript", category: "Frontend", description: "Type-safe code with interfaces and static typing" },
+      { name: "Micro-Frontends", category: "Frontend", description: "Large apps split into independently managed frontend modules" },
+      { name: "Node.js", category: "Backend", description: "Scalable backend services, API handling and business logic" },
+      { name: "Express.js", category: "Backend", description: "REST APIs with middleware, validation and authentication" },
+      { name: "NestJS", category: "Backend", description: "Modular, maintainable APIs built with services and modules" },
+      { name: "REST APIs", category: "Backend", description: "Designed and integrated APIs between frontend and backend" },
+      { name: "Socket.IO", category: "Backend", description: "Real-time updates between clients and servers" },
+      { name: "Microservices", category: "Backend", description: "Independent backend services for ERP modules" },
+      { name: "MongoDB", category: "Database", description: "Document data models and relationships with Mongoose" },
+      { name: "PostgreSQL", category: "Database", description: "Relational schemas, SQL queries and Sequelize ORM" },
+      { name: "Redis", category: "Database", description: "Caching to speed up APIs and cut database load" },
+      { name: "Docker", category: "DevOps & Tools", description: "Containerised apps for consistent environments" },
+      { name: "Jenkins", category: "DevOps & Tools", description: "CI/CD pipelines to automate builds and deployments" },
+      { name: "AWS", category: "DevOps & Tools", description: "EC2 hosting and deployment, S3 cloud storage" },
+      { name: "Git & GitHub", category: "DevOps & Tools", description: "Version control, branching and team collaboration" }
+    ];
+
+    const techGroups = document.querySelector("#tech-stack-groups");
+    const moreButton = document.querySelector("#tech-more");
+    const mobileStack = window.matchMedia("(max-width: 600px)");
+    const categoryOrder = ["Frontend", "Backend", "Database", "DevOps & Tools"];
+    let expanded = false;
+    let pinnedChip = null;
+    let hoveredChip = null;
+    let focusedChip = null;
+
+    const chipButtons = [];
+    const techTooltips = [];
+    categoryOrder.forEach((category) => {
+      const group = document.createElement("section");
+      group.className = "tech-group";
+      const heading = document.createElement("h3");
+      heading.textContent = category;
+      const chips = document.createElement("div");
+      chips.className = "tech-chips";
+      group.append(heading, chips);
+
+      techSkills.filter((skill) => skill.category === category).forEach((skill) => {
+        const button = document.createElement("button");
+        const tooltip = document.createElement("span");
+        const tooltipId = `tech-tooltip-${chipButtons.length + 1}`;
+        button.className = "tech-chip";
+        button.type = "button";
+        button.textContent = skill.name;
+        button.setAttribute("aria-describedby", tooltipId);
+        button.setAttribute("aria-expanded", "false");
+        tooltip.className = "tech-tooltip";
+        tooltip.id = tooltipId;
+        tooltip.setAttribute("role", "tooltip");
+        tooltip.textContent = skill.description;
+        tooltip.hidden = true;
+        document.body.append(tooltip);
+        chips.append(button);
+        chipButtons.push(button);
+        techTooltips.push(tooltip);
+
+        button.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") {
+            hoveredChip = button;
+            updateTooltips();
+          }
+        });
+        button.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "touch") {
+            hoveredChip = null;
+            updateTooltips();
+          }
+        });
+        button.addEventListener("focus", () => {
+          focusedChip = button;
+          updateTooltips();
+        });
+        button.addEventListener("blur", () => {
+          focusedChip = null;
+          updateTooltips();
+        });
+        button.addEventListener("click", () => {
+          if (pinnedChip === button) {
+            pinnedChip = null;
+            focusedChip = null;
+          } else {
+            pinnedChip = button;
+          }
+          updateTooltips();
+        });
+      });
+      techGroups.append(group);
+    });
+
+    function positionTooltip(button, tooltip) {
+      const rect = button.getBoundingClientRect();
+      tooltip.hidden = false;
+      const tipRect = tooltip.getBoundingClientRect();
+      const margin = 12;
+      const left = Math.max(margin, Math.min(
+        rect.left + rect.width / 2 - tipRect.width / 2,
+        window.innerWidth - tipRect.width - margin
+      ));
+      const top = rect.top - tipRect.height - 8 >= margin
+        ? rect.top - tipRect.height - 8
+        : Math.min(window.innerHeight - tipRect.height - margin, rect.bottom + 8);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${Math.max(margin, top)}px`;
+    }
+
+    function updateTooltips() {
+      const active = pinnedChip || focusedChip || hoveredChip;
+      chipButtons.forEach((button, index) => {
+        const tooltip = techTooltips[index];
+        const isOpen = button === active;
+        button.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) positionTooltip(button, tooltip);
+        else tooltip.hidden = true;
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".tech-chip")) {
+        pinnedChip = null;
+        focusedChip = null;
+        hoveredChip = null;
+        updateTooltips();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        pinnedChip = null;
+        hoveredChip = null;
+        focusedChip = null;
+        updateTooltips();
+      }
+    });
+    window.addEventListener("resize", updateTooltips);
+    window.addEventListener("scroll", updateTooltips, true);
+
+    function updateMobileStack() {
+      const collapsed = mobileStack.matches && !expanded;
+      chipButtons.forEach((button, index) => {
+        button.hidden = collapsed && index >= 8;
+      });
+      moreButton.hidden = !mobileStack.matches;
+      if (mobileStack.matches) {
+        const remaining = Math.max(0, chipButtons.length - 8);
+        moreButton.textContent = expanded ? "Show less" : `+${remaining} more`;
+        moreButton.setAttribute("aria-expanded", String(expanded));
+      }
+    }
+    moreButton.addEventListener("click", () => {
+      expanded = !expanded;
+      updateMobileStack();
+    });
+    mobileStack.addEventListener("change", updateMobileStack);
+    updateMobileStack();
+
+    const themeToggle = document.querySelector(".theme-toggle");
+    themeToggle.addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f1f5f9" : "#0b1120";
+      try { localStorage.setItem("profile-theme", theme); } catch (_) { /* Theme still works for this page view. */ }
+    });
+
+    const profileCard = document.querySelector(".card");
+    const fineHoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let tiltFrame = 0;
+    let latestPointer = null;
+
+    function canTiltCard() {
+      return fineHoverPointer.matches && !reducedMotionQuery.matches;
+    }
+
+    function setCardTilt(x, y, reflectionX, reflectionY) {
+      profileCard.style.setProperty("--tilt-rotate-x", `${(-y * 6).toFixed(2)}deg`);
+      profileCard.style.setProperty("--tilt-rotate-y", `${(x * 6).toFixed(2)}deg`);
+      profileCard.style.setProperty("--tilt-shift-x", `${(x * 3).toFixed(2)}px`);
+      profileCard.style.setProperty("--tilt-shift-y", `${(y * 3).toFixed(2)}px`);
+      profileCard.style.setProperty("--reflection-x", `${reflectionX.toFixed(1)}%`);
+      profileCard.style.setProperty("--reflection-y", `${reflectionY.toFixed(1)}%`);
+    }
+
+    function updateCardTilt() {
+      tiltFrame = 0;
+      if (!canTiltCard() || !latestPointer) return;
+
+      const rect = profileCard.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(-1, Math.min(1, (latestPointer.x - (rect.left + rect.width / 2)) / (rect.width / 2)));
+      const y = Math.max(-1, Math.min(1, (latestPointer.y - (rect.top + rect.height / 2)) / (rect.height / 2)));
+      const reflectionX = Math.max(0, Math.min(100, ((latestPointer.x - rect.left) / rect.width) * 100));
+      const reflectionY = Math.max(0, Math.min(100, ((latestPointer.y - rect.top) / rect.height) * 100));
+
+      profileCard.classList.remove("is-tilt-resetting");
+      setCardTilt(x, y, reflectionX, reflectionY);
+    }
+
+    function handleTiltPointer(event) {
+      if (!canTiltCard() || event.pointerType === "touch") return;
+      latestPointer = { x: event.clientX, y: event.clientY };
+      if (!tiltFrame) tiltFrame = window.requestAnimationFrame(updateCardTilt);
+    }
+
+    function resetCardTilt() {
+      latestPointer = null;
+      if (tiltFrame) {
+        window.cancelAnimationFrame(tiltFrame);
+        tiltFrame = 0;
+      }
+      if (!canTiltCard()) {
+        profileCard.classList.remove("is-tilt-resetting");
+        setCardTilt(0, 0, 50, 50);
+        return;
+      }
+      profileCard.classList.add("is-tilt-resetting");
+      setCardTilt(0, 0, 50, 50);
+    }
+
+    window.addEventListener("pointermove", handleTiltPointer, { passive: true });
+    document.addEventListener("pointerleave", (event) => {
+      if (!event.relatedTarget) resetCardTilt();
+    });
+    window.addEventListener("blur", resetCardTilt);
+    fineHoverPointer.addEventListener("change", resetCardTilt);
+    reducedMotionQuery.addEventListener("change", resetCardTilt);
+  </script>
+</body>
+</html>
